@@ -2,7 +2,7 @@
 
 **Индивидуальная работа № 1 · Вариант 2 (Управление личными расходами)**  
 **Учебное заведение:** Centrul de Excelență în Informatică și Tehnologii Informaționale (CEITI)  
-**Студент:** Долгова Елизавета (Dolgova Elizaveta) · **Группа:** P-2524R  
+**Студент:** Dolgova Elizaveta · **Группа:** P-2524R  
 **Преподаватель:** Gairunova Natalia · **Год:** 2026  
 
 `Статус: Планирование завершено` · `Платформы: Windows / macOS / Android / iOS` · `UML: PlantUML` · `UI/UX: Figma`
