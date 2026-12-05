@@ -1,0 +1,45 @@
+@startuml activity_monthly_report
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ActivityBackgroundColor #ECFDF5
+skinparam ActivityBorderColor #0F766E
+skinparam ActivityDiamondBackgroundColor #FEF3C7
+skinparam ActivityDiamondBorderColor #D97706
+skinparam ArrowColor #1C2421
+skinparam activity {
+  StartColor #1C2421
+  EndColor #1C2421
+}
+
+title Генерация месячного отчёта в Spendly
+
+start
+:Пользователь: открыть вкладку «Отчёты» и выбрать месяц и год;
+:Система: запросить транзакции, цели-копилки и месячный бюджет из базы данных;
+
+if (Есть операции за период?) then (нет)
+  :Система: вывести уведомление «Нет данных за выбранный месяц»;
+  :Пользователь: вернуться к обзору или выбрать другой период;
+  stop
+else (да)
+  :Система: сгруппировать расходы и доходы по категориям;
+  :Система: рассчитать общий баланс, средний расход в день и отклонение от лимита;
+  :Система: сформировать столбчатую диаграмму и таблицу «План / Факт»;
+  :Система: отобразить готовый месячный отчёт на экране;
+  if (Экспортировать отчёт?) then (да)
+    :Пользователь: выбрать формат выгрузки (PDF или CSV);
+    :Система: сгенерировать файл отчёта на устройстве;
+    if (Файл сохранён успешно?) then (да)
+      :Система: показать подтверждение «Отчёт сформирован» и путь к файлу;
+      stop
+    else (нет)
+      :Система: сообщить об ошибке записи и предложить повторное сохранение;
+      stop
+    endif
+  else (нет)
+    stop
+  endif
+endif
+@enduml

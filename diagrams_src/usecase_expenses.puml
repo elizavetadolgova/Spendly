@@ -1,0 +1,42 @@
+@startuml usecase_expenses
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam actorStyle stickman
+skinparam usecase {
+  BackgroundColor #ECFDF5
+  BorderColor #0F766E
+  ArrowColor #1C2421
+}
+skinparam rectangle {
+  BackgroundColor #F7F5F0
+  BorderColor #64748B
+}
+
+title Диаграмма вариантов использования Spendly (Вариант 2)
+
+actor "Пользователь" as User
+actor "Облачный сервис синхронизации" as SyncService
+
+rectangle "Spendly — Управление личными расходами" {
+  usecase "Добавить доход или расход (FR-01, FR-02)" as UC_Add
+  usecase "Редактировать и удалить транзакцию (FR-03, FR-04)" as UC_EditDel
+  usecase "Управлять категориями, фильтром и поиском (FR-05, FR-06)" as UC_FilterSearch
+  usecase "Настроить месячный бюджет и дневной лимит (FR-07, FR-08, FR-09)" as UC_BudgetLimit
+  usecase "Создавать и пополнять цели-копилки (FR-10, FR-11)" as UC_Goals
+  usecase "Сформировать и экспортировать месячный отчёт (FR-12, FR-13, FR-14)" as UC_ReportExport
+  usecase "Синхронизировать данные между устройствами (FR-15, FR-16)" as UC_Sync
+}
+
+User -- UC_Add
+User -- UC_EditDel
+User -- UC_FilterSearch
+User -- UC_BudgetLimit
+User -- UC_Goals
+User -- UC_ReportExport
+User -- UC_Sync
+SyncService -- UC_Sync
+@enduml
