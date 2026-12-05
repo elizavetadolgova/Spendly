@@ -58,7 +58,7 @@ git config user.email "elizavetadolgova347@gmail.com"
 git status
 
 git add README.md .gitignore
-git commit -m "Первый коммит: структура проекта Spendly и файл README"
+git commit -m "Структура проекта Spendly и файл README"
 
 git add diagrams_src/
 git commit -m "Добавлены UML-диаграммы Use Case и Activity с исходниками PlantUML"
